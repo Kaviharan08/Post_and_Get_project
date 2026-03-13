@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep:  #020d07;
+            --bg-card:  rgba(5, 28, 15, 0.78);
+            --g1:       #00ff87;
+            --g2:       #10b981;
+            --g3:       #059669;
+            --g4:       #34d399;
+            --text:     #ecfdf5;
+            --muted:    rgba(167, 243, 208, 0.5);
+            --border:   rgba(52, 211, 153, 0.12);
+            --radius:   22px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated green aurora */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: -50%;
+            background:
+                radial-gradient(ellipse 65% 55% at 15% 25%, rgba(0,255,135,.28) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 65% at 85% 75%, rgba(16,185,129,.22) 0%, transparent 65%),
+                radial-gradient(ellipse 45% 45% at 55% 45%, rgba(5,150,105,.18) 0%, transparent 60%);
+            animation: auroraDrift 16s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes auroraDrift {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(35px, 20px) scale(1.08); }
+        }
+
+        /* Hexagon grid pattern */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zM28 100L0 84V66l28 16 28-16v18L28 100z' fill='none' stroke='rgba(52,211,153,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Card */
+        .container {
+            position: relative;
+            z-index: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 56px 52px 48px;
+            width: min(480px, 92vw);
+            text-align: center;
+            box-shadow:
+                0 0 0 1px rgba(0,255,135,0.06) inset,
+                0 30px 80px rgba(0,0,0,0.6),
+                0 0 80px rgba(0,255,135,0.07);
+            animation: cardIn 0.75s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(36px) scale(0.96); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Top glowing line */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 8%; right: 8%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--g3), var(--g1), var(--g4), transparent);
+            border-radius: 99px;
+            box-shadow: 0 0 12px rgba(0,255,135,0.5);
+        }
+
+        /* Corner decorations */
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: 20px; right: 20px;
+            width: 60px; height: 60px;
+            border-right: 1px solid rgba(0,255,135,0.18);
+            border-bottom: 1px solid rgba(0,255,135,0.18);
+            border-radius: 0 0 8px 0;
+            pointer-events: none;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--g1);
+            background: rgba(0,255,135,0.08);
+            border: 1px solid rgba(0,255,135,0.2);
+            border-radius: 99px;
+            padding: 5px 14px;
+            margin-bottom: 22px;
+            animation: fadeUp 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 2.9rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            color: var(--text);
+            margin-bottom: 10px;
+            animation: fadeUp 0.7s 0.17s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        h1 span {
+            background: linear-gradient(135deg, var(--g1), var(--g4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 34px;
+            animation: fadeUp 0.7s 0.24s cubic-bezier(0.22,1,0.36,1) both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Input */
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0,255,135,0.04);
+            border: 1px solid rgba(52,211,153,0.18);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+            animation: fadeUp 0.7s 0.31s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        input::placeholder { color: var(--muted); }
+        input:focus {
+            border-color: rgba(0,255,135,0.45);
+            background: rgba(0,255,135,0.07);
+            box-shadow: 0 0 0 3px rgba(0,255,135,0.1), 0 0 20px rgba(0,255,135,0.08);
+        }
+
+        /* Button */
+        button {
+            margin-top: 14px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #065f46 0%, var(--g3) 50%, var(--g2) 100%);
+            background-size: 200% auto;
+            color: #ecfdf5;
+            transition: background-position 0.4s, transform 0.2s, box-shadow 0.2s;
+            animation: fadeUp 0.7s 0.38s cubic-bezier(0.22,1,0.36,1) both;
+            box-shadow: 0 4px 20px rgba(5,150,105,0.3);
+        }
+        button:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,255,135,0.35);
+        }
+        button:active { transform: translateY(0); }
+        /* shimmer */
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -75%;
+            width: 50%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s;
+        }
+        button:hover::after { left: 125%; }
+
+        /* Pulsing dot indicator */
+        .pulse-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 28px;
+            animation: fadeUp 0.7s 0.45s both;
+        }
+        .pulse {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--g2);
+            position: relative;
+        }
+        .pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1px solid var(--g2);
+            opacity: 0.4;
+            animation: ping 2s ease-out infinite;
+        }
+        @keyframes ping {
+            0%   { transform: scale(1);   opacity: 0.4; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .pulse-wrap span {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form action="/submit" method="POST">
+            <div class="badge">✦ Green Portal</div>
+            <h1>Wel<span>come</span></h1>
+            <h2>Please Enter your Name to Get to Greeting!</h2>
+            <input 
+                type="text" 
+                name="username" 
+                placeholder="Enter your Name Here"
+                required>
+            <br>
+            <button type="submit">Get Greeting →</button>
+        </form>
+        <div class="pulse-wrap">
+            <div class="pulse"></div>
+            <span>System Active</span>
+        </div>
+    </div>
+</body>
+</html>
